@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recursion — Tower of Hanoi — AlgoLab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%236C5CE7%22/><rect x=%2228%22 y=%2228%22 width=%2244%22 height=%2244%22 rx=%228%22 fill=%22%23FFD93D%22/></svg>">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>AlgoLab</a>
+    <div class="navlinks">
+      <a href="sorting.html" data-i18n="nav.sorting">Sorting</a>
+      <a href="searching.html" data-i18n="nav.searching">Searching</a>
+      <a href="pathfinding.html" data-i18n="nav.pathfinding">Pathfinding</a>
+      <a href="data-structures.html" data-i18n="nav.datastructures">Data Structures</a>
+      <a href="recursion.html" data-i18n="nav.recursion">Recursion</a>
+      <details>
+        <summary data-i18n="nav.more">More ▾</summary>
+        <div class="dropdown-menu">
+          <a href="dp.html" data-i18n="nav.dp">Dynamic Programming</a>
+          <a href="backtracking.html" data-i18n="nav.backtracking">Backtracking</a>
+          <a href="trees.html" data-i18n="nav.trees">Tree Algorithms</a>
+          <a href="strings.html" data-i18n="nav.strings">String Algorithms</a>
+          <a href="greedy.html" data-i18n="nav.greedy">Greedy Algorithms</a>
+          <a href="mathalgo.html" data-i18n="nav.mathalgo">Math &amp; Number Theory</a>
+          <a href="divide.html" data-i18n="nav.divide">Divide &amp; Conquer</a>
+          <a href="geometry.html" data-i18n="nav.geometry">Computational Geometry</a>
+          <a href="bitwise.html" data-i18n="nav.bitwise">Bit Manipulation</a>
+          <a href="ml.html" data-i18n="nav.ml">Machine Learning</a>
+          <a href="scheduling.html" data-i18n="nav.scheduling">OS Scheduling</a>
+          <a href="networking.html" data-i18n="nav.networking">Networking</a>
+          <a href="crypto.html" data-i18n="nav.crypto">Cryptography</a>
+          <a href="puzzles.html" data-i18n="nav.puzzles">Classic Puzzles</a>
+        </div>
+      </details>
+    </div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    <button id="langToggle" class="lang-toggle" aria-label="Switch language">বাং</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="viz-header">
+    <div class="eyebrow">05 · Recursion</div>
+    <h1 data-i18n="page.recursion.h1">Tower of Hanoi — the call stack, disk by disk.</h1>
+    <p data-i18n="page.recursion.intro">Every move here is one base case of a recursive call resolving. Watch how the problem keeps folding into smaller versions of itself.</p>
+  </header>
+
+  <div class="easy-box">
+    <div class="tag" data-i18n="common.easytag">💡 Easy Explanation</div>
+    <p data-i18n="page.recursion.easy"><b>Recursion</b> is when a problem solves itself by solving a smaller copy of itself first — like Russian nesting dolls, where opening one doll just reveals a smaller version of the same doll. <b>Tower of Hanoi</b> is the classic example: to move a big stack of disks, you first move everything above the bottom disk out of the way, using the exact same method.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="group">
+      <label for="diskInput">Disks</label>
+      <select id="diskInput">
+        <option value="3">3</option>
+        <option value="4" selected>4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+      </select>
+    </div>
+    <div class="group">
+      <label for="speedInput" data-i18n="common.speed">Speed</label>
+      <input type="range" id="speedInput" min="1" max="100" value="60" />
+    </div>
+    <div class="spacer"></div>
+    <span class="mono" id="moveCount" style="font-size:.82rem;color:var(--ink-soft)"></span>
+  </div>
+
+  <div class="stage hanoi-stage" id="stage" style="align-items:flex-end;">
+    <div class="hanoi-rod" id="rodA"></div>
+    <div class="hanoi-rod" id="rodB"></div>
+    <div class="hanoi-rod" id="rodC"></div>
+  </div>
+  <div class="step-status" style="justify-content:center;gap:60px;">
+    <span class="mono" style="font-weight:600">A</span>
+    <span class="mono" style="font-weight:600">B</span>
+    <span class="mono" style="font-weight:600">C</span>
+  </div>
+
+  <div class="step-status">
+    <span class="step-count" id="stepCount">Step 0 / 0</span>
+    <span id="note" style="font-size:.88rem;color:var(--ink-soft)">&nbsp;</span>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <div class="toolbar" style="justify-content:center">
+    <button class="btn btn-icon" id="resetBtn" title="Restart">⏮</button>
+    <button class="btn btn-icon" id="prevBtn" title="Previous step">◀</button>
+    <button class="btn btn-primary" id="playBtn">▶ Play</button>
+    <button class="btn btn-icon" id="nextBtn" title="Next step">▶</button>
+  </div>
+
+  <div class="panel" style="margin-top:22px">
+    <h4>The recursive idea</h4>
+    <p>To move <code>n</code> disks from A to C: move the top <code>n−1</code> disks to the spare rod, move the biggest disk to C, then move those <code>n−1</code> disks from the spare rod onto C. Each of those "move n−1 disks" is the exact same problem, one size smaller — that's the recursion.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer.tagline">AlgoLab · built with plain HTML, CSS &amp; JS.</p>
+    <a href="index.html" class="btn btn-ghost" data-i18n="footer.allmodules">← All modules</a>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/hanoi.js"></script>
+</body>
+</html>

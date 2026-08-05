@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AlgoLab — a notebook where algorithms think out loud</title>
+<meta name="description" content="An interactive visual algorithm simulator: sorting, searching, pathfinding, data structures and more, animated step by step." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%236C5CE7%22/><rect x=%2228%22 y=%2228%22 width=%2244%22 height=%2244%22 rx=%228%22 fill=%22%23FFD93D%22/></svg>">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>AlgoLab</a>
+    <div class="navlinks">
+      <a href="sorting.html" data-i18n="nav.sorting">Sorting</a>
+      <a href="searching.html" data-i18n="nav.searching">Searching</a>
+      <a href="pathfinding.html" data-i18n="nav.pathfinding">Pathfinding</a>
+      <a href="data-structures.html" data-i18n="nav.datastructures">Data Structures</a>
+      <a href="recursion.html" data-i18n="nav.recursion">Recursion</a>
+      <details>
+        <summary data-i18n="nav.more">More ▾</summary>
+        <div class="dropdown-menu">
+          <a href="dp.html" data-i18n="nav.dp">Dynamic Programming</a>
+          <a href="backtracking.html" data-i18n="nav.backtracking">Backtracking</a>
+          <a href="trees.html" data-i18n="nav.trees">Tree Algorithms</a>
+          <a href="strings.html" data-i18n="nav.strings">String Algorithms</a>
+          <a href="greedy.html" data-i18n="nav.greedy">Greedy Algorithms</a>
+          <a href="mathalgo.html" data-i18n="nav.mathalgo">Math &amp; Number Theory</a>
+          <a href="divide.html" data-i18n="nav.divide">Divide &amp; Conquer</a>
+          <a href="geometry.html" data-i18n="nav.geometry">Computational Geometry</a>
+          <a href="bitwise.html" data-i18n="nav.bitwise">Bit Manipulation</a>
+          <a href="ml.html" data-i18n="nav.ml">Machine Learning</a>
+          <a href="scheduling.html" data-i18n="nav.scheduling">OS Scheduling</a>
+          <a href="networking.html" data-i18n="nav.networking">Networking</a>
+          <a href="crypto.html" data-i18n="nav.crypto">Cryptography</a>
+          <a href="puzzles.html" data-i18n="nav.puzzles">Classic Puzzles</a>
+        </div>
+      </details>
+    </div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    <button id="langToggle" class="lang-toggle" aria-label="Switch language">বাং</button>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="eyebrow" data-i18n="index.eyebrow">● all 19 categories live</div>
+  <h1 data-i18n="index.h1">A notebook where<br><span class="grad">algorithms</span> think out loud.</h1>
+  <p class="lead" data-i18n="index.lead">Step through sorting, searching, trees, backtracking, string matching, machine learning, cryptography and more, one comparison at a time. Built for students who'd rather watch a bar chart argue with itself than memorize pseudocode.</p>
+  <div class="hero-actions">
+    <a href="sorting.html" class="btn btn-primary" data-i18n="index.btn_start">▶ Start with Sorting</a>
+    <a href="dp.html" class="btn btn-ghost" data-i18n="index.btn_dp">Try Dynamic Programming →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>19</b><span data-i18n="index.stat1">categories, fully live</span></div>
+    <div class="stat"><b>45+</b><span data-i18n="index.stat2">algorithms visualized</span></div>
+    <div class="stat"><b>0</b><span data-i18n="index.stat3">backend / database</span></div>
+    <div class="stat"><b>∞</b><span data-i18n="index.stat4">times you can hit replay</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="section-head">
+    <div>
+      <h2 data-i18n="index.section1_h2">All 19 modules</h2>
+      <p data-i18n="index.section1_p">Fully interactive — play, pause, step, and rewind, every single one.</p>
+    </div>
+  </div>
+  <div class="grid" id="liveGrid"></div>
+
+  <div class="section-head">
+    <div>
+      <h2 data-i18n="index.section2_h2">Mapped for what's next</h2>
+      <p data-i18n="index.section2_p">Nothing left in the backlog right now — everything above is live.</p>
+    </div>
+  </div>
+  <div class="grid" id="soonGrid"></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer.index_tagline">AlgoLab · built with plain HTML, CSS &amp; JS — no framework, no backend, no database.</p>
+    <p class="mono" style="font-family:var(--font-mono);">v1.0 · MIT licensed</p>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+const live = [
+  { n:'01', t:'Sorting Algorithms', d:'Bubble, Selection, Insertion, Merge, Quick, Heap, Shell &amp; Counting Sort with live bar comparisons.', tags:['8 algos','O(n log n)'], href:'sorting.html' },
+  { n:'02', t:'Searching Algorithms', d:'Linear, Binary and Jump Search with a live pointer walking the array.', tags:['3 algos','pointer trace'], href:'searching.html' },
+  { n:'03', t:'Pathfinding & Graphs', d:'BFS, DFS, Dijkstra and A* racing across a grid you draw walls on.', tags:['4 algos','grid'], href:'pathfinding.html' },
+  { n:'04', t:'Data Structures', d:'Stack, Queue and Linked List with push / pop / enqueue / dequeue animations.', tags:['3 structures'], href:'data-structures.html' },
+  { n:'05', t:'Recursion', d:'Tower of Hanoi — watch the recursive call stack move disks in real time.', tags:['classic puzzle'], href:'recursion.html' },
+  { n:'06', t:'Dynamic Programming', d:'Fibonacci, 0/1 Knapsack, LCS and Coin Change — watch every DP table fill in live.', tags:['4 algos','tabulation'], href:'dp.html' },
+  { n:'07', t:'Backtracking', d:'N-Queens, Rat in a Maze and Subset Sum — try, hit a wall, undo, try again.', tags:['3 algos','try &amp; undo'], href:'backtracking.html' },
+  { n:'08', t:'Tree Algorithms', d:'Build a BST live, then compare Inorder, Preorder, Postorder and Level-order traversals.', tags:['BST','4 traversals'], href:'trees.html' },
+  { n:'09', t:'String Algorithms', d:'Naive Matching, KMP and Rabin-Karp — watch a pattern slide across text.', tags:['3 algos','pattern match'], href:'strings.html' },
+  { n:'10', t:'Greedy Algorithms', d:'Activity Selection and Fractional Knapsack — one locally-best choice at a time.', tags:['2 algos','no backtrack'], href:'greedy.html' },
+  { n:'11', t:'Math &amp; Number Theory', d:'Euclidean GCD, Sieve of Eratosthenes and Fast Exponentiation, animated.', tags:['3 algos'], href:'mathalgo.html' },
+  { n:'12', t:'Divide &amp; Conquer', d:'Quickselect and Closest Pair of Points — split the problem, solve, combine.', tags:['2 algos'], href:'divide.html' },
+  { n:'13', t:'Computational Geometry', d:'Convex Hull (Graham Scan) and Segment Intersection on a live point canvas.', tags:['2 algos','SVG'], href:'geometry.html' },
+  { n:'14', t:'Bit Manipulation', d:'Count Set Bits, Single Number (XOR) and Gray Code, bit by bit.', tags:['3 tricks'], href:'bitwise.html' },
+  { n:'15', t:'Machine Learning', d:'K-Means Clustering and Linear Regression via Gradient Descent, animated on a scatter plot.', tags:['2 demos'], href:'ml.html' },
+  { n:'16', t:'OS Scheduling', d:'FCFS, SJF and Round Robin — a live Gantt chart for each scheduling rule.', tags:['3 algos','Gantt'], href:'scheduling.html' },
+  { n:'17', t:'Networking', d:'Bellman-Ford shortest path — watch every edge relax until distances settle.', tags:['1 algo'], href:'networking.html' },
+  { n:'18', t:'Cryptography', d:'Caesar and Vigenère ciphers — watch every letter shift into ciphertext.', tags:['2 ciphers'], href:'crypto.html' },
+  { n:'19', t:'Classic Puzzles', d:'8-Puzzle solved by BFS, and Minimax picking the best Tic-Tac-Toe move.', tags:['2 puzzles'], href:'puzzles.html' },
+];
+
+const soon = [];
+
+function cardHTML(item, isLive){
+  return `
+  <${isLive ? 'a href="'+item.href+'"' : 'div'} class="card ${isLive ? 'live':''}">
+    <span class="badge ${isLive?'live':'soon'}">${isLive?'LIVE':'SOON'}</span>
+    <div class="num">${item.n}</div>
+    <h3 data-i18n="card.${item.n}.title">${item.t}</h3>
+    <p data-i18n="card.${item.n}.desc">${item.d}</p>
+    <div class="tags">${item.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  </${isLive ? 'a' : 'div'}>`;
+}
+
+document.getElementById('liveGrid').innerHTML = live.map(i=>cardHTML(i,true)).join('');
+const soonSection = document.getElementById('soonGrid').closest ? document.getElementById('soonGrid') : null;
+if (soon.length === 0) {
+  document.querySelectorAll('.section-head')[1].style.display = 'none';
+  document.getElementById('soonGrid').style.display = 'none';
+} else {
+  document.getElementById('soonGrid').innerHTML = soon.map(i=>cardHTML(i,false)).join('');
+}
+</script>
+</body>
+</html>

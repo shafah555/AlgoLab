@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tree Algorithms Visualizer — AlgoLab</title>
+<meta name="description" content="Build a Binary Search Tree node by node and watch Inorder, Preorder, Postorder and Level-order traversals walk it live." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%236C5CE7%22/><rect x=%2228%22 y=%2228%22 width=%2244%22 height=%2244%22 rx=%228%22 fill=%22%23FFD93D%22/></svg>">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>AlgoLab</a>
+    <div class="navlinks">
+      <a href="sorting.html" data-i18n="nav.sorting">Sorting</a>
+      <a href="searching.html" data-i18n="nav.searching">Searching</a>
+      <a href="pathfinding.html" data-i18n="nav.pathfinding">Pathfinding</a>
+      <a href="data-structures.html" data-i18n="nav.datastructures">Data Structures</a>
+      <a href="recursion.html" data-i18n="nav.recursion">Recursion</a>
+      <details>
+        <summary data-i18n="nav.more">More ▾</summary>
+        <div class="dropdown-menu">
+          <a href="dp.html" data-i18n="nav.dp">Dynamic Programming</a>
+          <a href="backtracking.html" data-i18n="nav.backtracking">Backtracking</a>
+          <a href="trees.html" data-i18n="nav.trees">Tree Algorithms</a>
+          <a href="strings.html" data-i18n="nav.strings">String Algorithms</a>
+          <a href="greedy.html" data-i18n="nav.greedy">Greedy Algorithms</a>
+          <a href="mathalgo.html" data-i18n="nav.mathalgo">Math &amp; Number Theory</a>
+          <a href="divide.html" data-i18n="nav.divide">Divide &amp; Conquer</a>
+          <a href="geometry.html" data-i18n="nav.geometry">Computational Geometry</a>
+          <a href="bitwise.html" data-i18n="nav.bitwise">Bit Manipulation</a>
+          <a href="ml.html" data-i18n="nav.ml">Machine Learning</a>
+          <a href="scheduling.html" data-i18n="nav.scheduling">OS Scheduling</a>
+          <a href="networking.html" data-i18n="nav.networking">Networking</a>
+          <a href="crypto.html" data-i18n="nav.crypto">Cryptography</a>
+          <a href="puzzles.html" data-i18n="nav.puzzles">Classic Puzzles</a>
+        </div>
+      </details>
+    </div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    <button id="langToggle" class="lang-toggle" aria-label="Switch language">বাং</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="viz-header">
+    <div class="eyebrow">08 · Tree Algorithms</div>
+    <h1 data-i18n="page.trees.h1">Grow a tree, then walk it <span class="grad">four different ways</span>.</h1>
+    <p data-i18n="page.trees.intro">A Binary Search Tree keeps everything smaller to the left and everything bigger to the right. Build one from your own numbers, then compare how each traversal visits it in a different order.</p>
+  </header>
+
+  <div class="easy-box">
+    <div class="tag" data-i18n="common.easytag">💡 Easy Explanation</div>
+    <p data-i18n="page.trees.easy">A <b>tree</b> is a lot like a family tree: one node at the top (the root), branching down into children, who branch into grandchildren, and so on. A <b>Binary Search Tree</b> keeps smaller values to the left and bigger ones to the right, so finding anything is as fast as playing "higher or lower." <b>Traversals</b> are just different orders for visiting every relative at the reunion.</p>
+  </div>
+
+  <div class="easy-box algo-easy">
+    <div class="tag" data-i18n="common.algotag">🔎 About this algorithm</div>
+    <p id="easyAlgoText">—</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="group">
+      <label for="valuesInput">Values</label>
+      <input type="text" id="valuesInput" value="50, 30, 70, 20, 40, 60, 80, 10" style="width:230px" />
+    </div>
+    <div class="group">
+      <label for="algoSelect">Mode</label>
+      <select id="algoSelect">
+        <option value="insert">Build BST (insertion)</option>
+        <option value="inorder">Inorder Traversal</option>
+        <option value="preorder">Preorder Traversal</option>
+        <option value="postorder">Postorder Traversal</option>
+        <option value="levelorder">Level-order (BFS)</option>
+      </select>
+    </div>
+    <div class="group">
+      <label for="speedInput" data-i18n="common.speed">Speed</label>
+      <input type="range" id="speedInput" min="1" max="100" value="60" />
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="applyBtn" data-i18n="common.rebuild">↻ Rebuild</button>
+  </div>
+
+  <div class="stage" id="stage" style="align-items:stretch; min-height:400px;">
+    <svg id="treeSvg" class="tree-svg" viewBox="0 0 800 380" preserveAspectRatio="xMidYMin meet"></svg>
+  </div>
+
+  <div class="step-status">
+    <span class="step-count" id="stepCount">Step 1 / 1</span>
+    <span id="note" style="font-size:.88rem;color:var(--ink-soft)">&nbsp;</span>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--yellow)"></span>visiting</span>
+      <span><span class="sw" style="background:var(--mint)"></span>visited</span>
+      <span><span class="sw" style="background:var(--coral)"></span>just placed</span>
+    </div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <div class="toolbar" style="justify-content:center">
+    <button class="btn btn-icon" id="resetBtn" title="Restart">⏮</button>
+    <button class="btn btn-icon" id="prevBtn" title="Previous step">◀</button>
+    <button class="btn btn-primary" id="playBtn">▶ Play</button>
+    <button class="btn btn-icon" id="nextBtn" title="Next step">▶</button>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h4 data-i18n="common.pseudocode">Pseudocode</h4>
+      <pre id="pseudocode"></pre>
+      <h4 style="margin-top:20px" data-i18n="common.complexity">Complexity</h4>
+      <div class="complexity-grid" id="complexityGrid"></div>
+    </div>
+    <div class="panel">
+      <h4>Visit order so far</h4>
+      <p id="orderText" style="font-family:var(--font-mono);font-size:1rem;color:var(--ink)">—</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer.tagline">AlgoLab · built with plain HTML, CSS &amp; JS.</p>
+    <a href="index.html" class="btn btn-ghost" data-i18n="footer.allmodules">← All modules</a>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/trees.js"></script>
+</body>
+</html>

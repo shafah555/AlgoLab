@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Structures — AlgoLab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%236C5CE7%22/><rect x=%2228%22 y=%2228%22 width=%2244%22 height=%2244%22 rx=%228%22 fill=%22%23FFD93D%22/></svg>">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>AlgoLab</a>
+    <div class="navlinks">
+      <a href="sorting.html" data-i18n="nav.sorting">Sorting</a>
+      <a href="searching.html" data-i18n="nav.searching">Searching</a>
+      <a href="pathfinding.html" data-i18n="nav.pathfinding">Pathfinding</a>
+      <a href="data-structures.html" data-i18n="nav.datastructures">Data Structures</a>
+      <a href="recursion.html" data-i18n="nav.recursion">Recursion</a>
+      <details>
+        <summary data-i18n="nav.more">More ▾</summary>
+        <div class="dropdown-menu">
+          <a href="dp.html" data-i18n="nav.dp">Dynamic Programming</a>
+          <a href="backtracking.html" data-i18n="nav.backtracking">Backtracking</a>
+          <a href="trees.html" data-i18n="nav.trees">Tree Algorithms</a>
+          <a href="strings.html" data-i18n="nav.strings">String Algorithms</a>
+          <a href="greedy.html" data-i18n="nav.greedy">Greedy Algorithms</a>
+          <a href="mathalgo.html" data-i18n="nav.mathalgo">Math &amp; Number Theory</a>
+          <a href="divide.html" data-i18n="nav.divide">Divide &amp; Conquer</a>
+          <a href="geometry.html" data-i18n="nav.geometry">Computational Geometry</a>
+          <a href="bitwise.html" data-i18n="nav.bitwise">Bit Manipulation</a>
+          <a href="ml.html" data-i18n="nav.ml">Machine Learning</a>
+          <a href="scheduling.html" data-i18n="nav.scheduling">OS Scheduling</a>
+          <a href="networking.html" data-i18n="nav.networking">Networking</a>
+          <a href="crypto.html" data-i18n="nav.crypto">Cryptography</a>
+          <a href="puzzles.html" data-i18n="nav.puzzles">Classic Puzzles</a>
+        </div>
+      </details>
+    </div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    <button id="langToggle" class="lang-toggle" aria-label="Switch language">বাং</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="viz-header">
+    <div class="eyebrow">04 · Data Structures</div>
+    <h1 data-i18n="page.datastructures.h1">Push, pop, enqueue, dequeue — with nothing hidden.</h1>
+    <p data-i18n="page.datastructures.intro">Three of the most-used building blocks in computer science, live and clickable.</p>
+  </header>
+
+  <div class="easy-box">
+    <div class="tag" data-i18n="common.easytag">💡 Easy Explanation</div>
+    <p data-i18n="page.datastructures.easy"><b>Data structures</b> are just containers for organizing information, each with its own rules. A <b>Stack</b> is like a stack of plates — you can only take from the top. A <b>Queue</b> is like a checkout line — first person in line is served first. A <b>Linked List</b> is like a treasure hunt where each clue points to the next one.</p>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h4>Stack <span class="mono" id="stackCount" style="font-weight:400;font-size:.78rem;color:var(--ink-soft)"></span></h4>
+    <p style="margin-top:-4px">Last in, first out — like a stack of plates.</p>
+    <div class="ds-row" id="stackRow" style="flex-direction:column-reverse;align-items:flex-start;"></div>
+    <div class="toolbar" style="margin-top:14px">
+      <button class="btn btn-primary" id="stackPush">Push random value</button>
+      <button class="btn" id="stackPop">Pop</button>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h4>Queue <span class="mono" id="queueCount" style="font-weight:400;font-size:.78rem;color:var(--ink-soft)"></span></h4>
+    <p style="margin-top:-4px">First in, first out — like a line at the cafeteria.</p>
+    <div class="ds-row" id="queueRow"></div>
+    <div class="toolbar" style="margin-top:14px">
+      <button class="btn btn-primary" id="queueEnqueue">Enqueue random value</button>
+      <button class="btn" id="queueDequeue">Dequeue</button>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h4>Linked List <span class="mono" id="listCount" style="font-weight:400;font-size:.78rem;color:var(--ink-soft)"></span></h4>
+    <p style="margin-top:-4px">Nodes chained by pointers instead of sitting in contiguous memory.</p>
+    <div class="ds-row" id="listRow"></div>
+    <div class="toolbar" style="margin-top:14px">
+      <button class="btn btn-primary" id="listInsert">Insert at tail</button>
+      <button class="btn" id="listRemove">Remove from tail</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer.tagline">AlgoLab · built with plain HTML, CSS &amp; JS.</p>
+    <a href="index.html" class="btn btn-ghost" data-i18n="footer.allmodules">← All modules</a>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/datastructures.js"></script>
+</body>
+</html>
